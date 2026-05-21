@@ -25,12 +25,12 @@ def get_image_folder_names_list(cwd):
     folder_name_list = []
     for (_,dirs,_) in walk:
         folder_name_list.append(dirs)
-    folder_name_list = filter(None, folder_name_list)
-    return folder_name_list
+    folder_name_list = list(filter(None, folder_name_list))
+    return folder_name_list[0]
 
 def assemble_html(folder_names):
     """assemble the html"""
-    html_string =   """<!doctype html><html><head><title>Birds Album</title>
+    html_string =   """<!doctype html><html><head>
                    <link rel="stylesheet" href="styles_gallery.css"></head><body>
                    <div class="gallery">"""
     for name in folder_names:
@@ -38,12 +38,12 @@ def assemble_html(folder_names):
                 """/FullRes.jpg"><img src="ImageFiles/""",
                 """/Thumbnail.jpg" alt=\"""",
                 """\"></a><div class="desc">""",
-                """</div>"""]
-        name = name[0]
+                """</div></div>"""]
+
         gallery_item_string = name.join(gisl)
         html_string += gallery_item_string
         
-    html_string += """</div></div></body></html>"""
+    html_string += """</div></body></html>"""
     soup = bs(html_string, features="html.parser")
     html_out = soup.prettify()
     return html_out
@@ -56,3 +56,4 @@ def save_html(html, html_name, cwd):
 if __name__ == "__main__":
     a = assemble_html(get_image_folder_names_list(get_dir()))
     save_html(a, make_html_filename(get_dir()), get_dir())
+    #print(get_image_folder_names_list(get_dir()))
